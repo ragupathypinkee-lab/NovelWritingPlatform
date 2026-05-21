@@ -15,6 +15,7 @@ export default {
           secondary: '#f59e0b',
           success: '#10b981',
           warning: '#f59e0b',
+          error: '#ef4444',
         },
         text: {
           primary: '#f8fafc',

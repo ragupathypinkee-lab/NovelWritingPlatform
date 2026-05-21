@@ -14,6 +14,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { stages, getPromptsByStage } from '../data/workflowData';
+import { SmartVariableInput } from '../components/ui/SmartVariableInput';
 import type { Stage, Prompt } from '../types';
 
 type Step = 1 | 2 | 3 | 4;
@@ -351,7 +352,7 @@ export function GeneratorPage() {
               </p>
 
               {variables.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-6">
                   {variables.map((variable, index) => (
                     <motion.div
                       key={variable}
@@ -359,15 +360,10 @@ export function GeneratorPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.05 }}
                     >
-                      <label className="block text-sm font-medium text-text-primary mb-2">
-                        {variable}
-                      </label>
-                      <textarea
+                      <SmartVariableInput
+                        variable={variable}
                         value={formData[variable] || ''}
-                        onChange={(e) => handleInputChange(variable, e.target.value)}
-                        placeholder={`请输入${variable}...`}
-                        rows={3}
-                        className="w-full px-4 py-3 bg-background border border-border rounded-lg text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary/50 resize-none"
+                        onChange={(value) => handleInputChange(variable, Array.isArray(value) ? value.join(', ') : value)}
                       />
                     </motion.div>
                   ))}
